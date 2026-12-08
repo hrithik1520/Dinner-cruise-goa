@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static Cruise Goa site. Edit DOMAIN / data below, then run: python3 build.py"""
+import datetime
 import json, os, html, re
 from PIL import Image
 
@@ -783,8 +784,25 @@ if __name__ == "__main__":
         slug, h = detail_page(c); write(slug.strip("/") + "/index.html", h)
     write("404.html", notfound())
     write("llms.txt", llms())
-    write("robots.txt", "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended")) + f"Sitemap: {DOMAIN}/sitemap.xml\n")
+    bots = (
+        # OpenAI
+        "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+        # Anthropic
+        "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+        # Perplexity
+        "PerplexityBot", "Perplexity-User",
+        # Google, Apple, Microsoft, Amazon, Meta
+        "Googlebot", "Google-Extended", "GoogleOther", "Applebot", "Applebot-Extended",
+        "Bingbot", "Amazonbot", "meta-externalagent", "meta-externalfetcher", "FacebookBot",
+        # Others
+        "DuckAssistBot", "MistralAI-User", "cohere-ai", "cohere-training-data-crawler",
+        "YouBot", "CCBot", "Bytespider", "PetalBot", "Timpibot", "ImagesiftBot", "Diffbot",
+    )
+    write("robots.txt", "# Every crawler, including AI search and assistant bots, may crawl the whole site.\n"
+          "User-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+          + f"Sitemap: {DOMAIN}/sitemap.xml\n")
     urls = ["/", "/dinner-cruise-goa/", "/sunset-cruise-goa/"] + [curl(c) for c in DINNER + SUNSET] + ["/gallery/", "/faq/", "/contact/"]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMAIN}{u}</loc><changefreq>weekly</changefreq><priority>{'1.0' if u == '/' else ('0.9' if 'cruise' in u else '0.7')}</priority></url>\n" for u in urls) + "</urlset>\n")
+    today = datetime.date.today().isoformat()
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{DOMAIN}{u}</loc><lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{'1.0' if u == '/' else ('0.9' if 'cruise' in u else '0.7')}</priority></url>\n" for u in urls) + "</urlset>\n")
     write(".htaccess", HTACCESS)
     print("built")
