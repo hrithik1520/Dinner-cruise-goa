@@ -10,7 +10,7 @@ BRAND = "Cruise Goa"
 PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
 WA = "917498419454"
 EMAIL = "cruisegoa25@gmail.com"
-VER = "26"
+VER = "28"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
     ("paradise", "Paradise Dinner Cruise", "2 hrs", 1900, 1199, "9:00 – 11:30 PM", "paradise-dinner", "Our most-booked night cruise"),

@@ -548,5 +548,37 @@ section[style*="sand"] .why-img .chip{background:var(--sand)}
   .hh-go i{width:38px;height:38px}
   .hh-tab b{font-size:1.1rem}
   .hh .ctas .btn{flex:1 1 100%}
+  /* active card must fit the visible dock: let the name wrap, compact price */
+  .hh-card.on{max-width:100%}
+  .hh-card.on .hh-tab{flex:1 1 auto;min-width:0;gap:.6rem}
+  .hh-card.on .hh-tab b{white-space:normal;font-size:1rem;line-height:1.15}
+  .hh-card.on .hh-tab img{width:40px;height:40px}
+  .hh-go{gap:.6rem;padding:.5rem .5rem .5rem .7rem;flex:none}
+  .hh-go b{font-size:1.1rem;white-space:nowrap}
+  .hh-go em{font-size:.7rem}
+  .hh-go i{width:36px;height:36px}
 }
 @media (prefers-reduced-motion:reduce){.hh-bg,.hh-bg img,.hh-word,.hh-tab img{transition:none!important}.hh-bg img{animation:none!important;transform:none!important}}
+
+/* ============ Mobile polish: tap targets ≥40px, text ≥11px ============ */
+@media (max-width:600px){
+  .brand{min-height:44px}
+  .tabs button{padding:.95rem 0;font-size:.72rem;letter-spacing:.2em}
+  .more-link{padding:.8rem 0;margin:-1.2rem 0 -.4rem;font-size:.72rem}
+  .crumbs{font-size:.7rem;letter-spacing:.22em}
+  .crumbs a{display:inline-block;padding:.85rem 0;margin:-.85rem 0}
+  .chips{gap:0 1.4rem}
+  .chips a{display:inline-block;padding:.9rem 0 .5rem;font-size:.72rem;letter-spacing:.2em}
+  .policy details{padding:0}
+  .policy summary{padding:1.1rem 0;font-size:.72rem}
+  .policy p{margin:0 0 1.1rem}
+  .card h3 a{display:inline-block;padding:.3rem 0}
+  .btn{font-size:.72rem}
+  .badge,.kind,.tag,.pd-facts small,.contact small,.cc small,.pick small,.pr small{font-size:.7rem}
+  .hh-badge{font-size:.7rem}
+  .hh-tab small{font-size:.68rem;letter-spacing:.18em}
+  .foot h4{font-size:.72rem}
+  .mbar a{font-size:.7rem;letter-spacing:.14em}
+  .form label,.exp .tag,.jetty .tag,.card .btn,.stat span,.hh-tab small{font-size:.7rem}
+  .stat span{letter-spacing:.18em}
+}
