@@ -7,10 +7,10 @@ from PIL import Image
 DOMAIN = "https://cruisegoa.in"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Cruise Goa"
-PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
-WA = "917498419454"
+PHONE1 = "+91 7666845198"
+WA = "917666845198"
 EMAIL = "cruisegoa25@gmail.com"
-VER = "28"
+VER = "32"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
     ("paradise", "Paradise Dinner Cruise", "2 hrs", 1900, 1199, "9:00 – 11:30 PM", "paradise-dinner", "Our most-booked night cruise"),
@@ -138,7 +138,7 @@ def booking():
 <p>Pick a cruise and date — we confirm on WhatsApp with the best direct price. No hidden fees, no middlemen.</p></div>
 <ul class="contact rv" style="--d:.1s">
 <li><a href="https://wa.me/{WA}" target="_blank" rel="noopener"><span class="ic">{I["wa"]}</span><span><small>WhatsApp · fastest reply</small>{PHONE1}</span></a></li>
-<li><a href="tel:{PHONE1.replace(" ", "")}"><span class="ic">{I["phone"]}</span><span><small>Call us · 24×7</small>{PHONE1} / {PHONE2}</span></a></li>
+<li><a href="tel:{PHONE1.replace(" ", "")}"><span class="ic">{I["phone"]}</span><span><small>Call us · 24×7</small>{PHONE1}</span></a></li>
 <li><a href="mailto:{EMAIL}"><span class="ic">{I["mail"]}</span><span><small>Email</small>{EMAIL}</span></a></li>
 </ul>
 <div class="policy rv" style="--d:.2s">{pol}</div></div>
@@ -168,7 +168,7 @@ FAQ_ALL = [
     ("What is the cancellation policy?", "Free cancellation up to 72 hours before departure; 50% fee within 72 hours; no refund under 24 hours or for no-shows. Weather cancellations by the captain get a free reschedule or full refund."),
 ]
 FAQ_ALL += [
-    ("How do I book a cruise?", "Fill in the booking form on this website, or message us on WhatsApp or call +91 7498419454. Tell us the cruise, date and number of guests — we check availability and confirm your seats on WhatsApp within minutes."),
+    ("How do I book a cruise?", "Fill in the booking form on this website, or message us on WhatsApp or call +91 7666845198. Tell us the cruise, date and number of guests — we check availability and confirm your seats on WhatsApp within minutes."),
     ("How do I pay for my booking?", "A small deposit confirms your seats and the balance is paid before boarding. We share the payment details on WhatsApp when we confirm your booking. Instalment options are available for groups."),
     ("How far in advance should I book?", "Book 2–3 days ahead for weekends, and earlier for Christmas, New Year and the December–January peak season, when cruises sell out. On quieter weekdays, same-day bookings are often possible — message us to check."),
     ("Are there child prices?", "Child rates differ from boat to boat. Send us your children's ages on WhatsApp and we will quote the exact price for your family."),
@@ -205,7 +205,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
 <p>Dinner cruises and sunset cruises on the Mandovi River, Panjim — booked directly with the boat owners. 10+ years, 10,000+ happy guests.</p></div>
 <div><h4>Cruises</h4><ul><li><a href="/dinner-cruise-goa/">Dinner Cruise in Goa</a></li><li><a href="/sunset-cruise-goa/">Sunset Cruise in Goa</a></li><li><a href="/dinner-cruise-goa/luxury-dinner-cruise/">Luxury Dinner Cruise</a></li></ul></div>
 <div><h4>Help</h4><ul><li><a href="/faq/">FAQ</a></li><li><a href="/gallery/">Photo gallery</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/faq/#policies">Cancellation policy</a></li><li><a href="/contact/#book">Group bookings</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:{PHONE1.replace(" ", "")}">{PHONE1}</a></li><li><a href="tel:{PHONE2.replace(" ", "")}">{PHONE2}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Panjim, North Goa, India</li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:{PHONE1.replace(" ", "")}">{PHONE1}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Panjim, North Goa, India</li></ul></div>
 <div class="copy"><span>© <span id="yr">2026</span> {BRAND}. All rights reserved.</span><span>Prices per person, subject to availability.</span></div>
 </div></footer>
 <nav class="mbar" aria-label="Quick actions">
@@ -325,11 +325,11 @@ def home_hero():
     dmin = min(c[4] for c in DINNER); smin = min(c[4] for c in SUNSET)
     lux = next(c for c in DINNER if c[0] == "luxury")
     cats = [  # key, word, label, sub, price, url, bg, thumb, badge, bg alt
-        ("dinner", "under the stars", "Dinner Cruise", "2.5 hrs · buffet, DJ & drinks", f"from {inr(dmin)}", "/dinner-cruise-goa/", "hero-dinner", "nirvana-dinner",
-         "Boards 8:45 PM · Panjim jetty", "Dinner cruise boat lit up at dusk on the Mandovi River, Goa"),
-        ("sunset", "into the sunset", "Sunset Cruise", "1 hr · DJ & Goan folk dance", f"from {inr(smin)}", "/sunset-cruise-goa/", "hero-sunset", "paradise-sunset",
-         "Sails 5:45 PM · Santa Monica Jetty", "Sunset cruise sailing the Mandovi River at golden hour, Goa"),
-        ("luxury", "in quiet luxury", "Luxury Cruise", "3 hrs · premium & intimate", inr(lux[4]), curl(lux), "luxury-dinner", "luxury-dinner-1",
+        ("dinner", "under the stars", "Dinner Cruise", "2.5 hrs · buffet, DJ & drinks", f"from {inr(dmin)}", "/dinner-cruise-goa/", "princessa-dinner", "nirvana-dinner",
+         "Boards 8:45 PM · Panjim jetty", "Princesa de Goa dinner cruise boat lit up at night on the Mandovi River, Goa"),
+        ("sunset", "into the sunset", "Sunset Cruise", "1 hr · DJ & Goan folk dance", f"from {inr(smin)}", "/sunset-cruise-goa/", "paradise-sunset-2", "paradise-sunset",
+         "Sails 5:45 PM · Santa Monica Jetty", "Paradise sunset cruise boat sailing at golden hour off the Goa coast"),
+        ("luxury", "in quiet luxury", "Luxury Cruise", "3 hrs · premium & intimate", inr(lux[4]), curl(lux), "hero-luxury", "luxury-dinner-1",
          "8:00 – 11:00 PM · small groups", "Luxury dinner cruise on the Mandovi River, Goa"),
     ]
     bgs = "".join(
@@ -611,7 +611,7 @@ def detail_page(c):
     others = [o for o in lst if o is not c]
     other_cards = "\n".join(card(o, kind, i) for i, o in enumerate(others[:3]))
     was_s = f"<s>{inr(was)}</s>" if was else ""
-    body = f'''{hero(" sm xs", "hero-night" if D else "hero-sunset", ("Dinner cruise · " if D else "Sunset cruise · ") + time, h1,
+    body = f'''{hero(" sm xs", "hero-luxury" if c[0] == "luxury" else "hero-night" if D else "hero-sunset", ("Dinner cruise · " if D else "Sunset cruise · ") + time, h1,
     f"{e(note)}. {hrs} on the Mandovi River from {inr(now)} per person.",
     f'<a href="#book" class="btn sun" data-book="{e(name)}">Book this cruise {I["arrow"]}</a><a href="https://wa.me/{WA}?text={quote(wa_txt)}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp</a>', crumbs=cr)}
 <section class="sec pd"><div class="wrap pd-in">
@@ -719,10 +719,9 @@ JETTIES = [
 
 def contact_page():
     slug = "/contact/"
-    tel1, tel2 = PHONE1.replace(" ", ""), PHONE2.replace(" ", "")
+    tel1 = PHONE1.replace(" ", "")
     cc = [("wa", "WhatsApp", "Fastest reply — usually within minutes", PHONE1, f"https://wa.me/{WA}", True),
           ("phone", "Call us · 24×7", "Bookings, groups and day-of help", PHONE1, f"tel:{tel1}", False),
-          ("phone", "Alternate number", "If the first line is busy", PHONE2, f"tel:{tel2}", False),
           ("mail", "Email", "Corporate events & private charters", EMAIL, f"mailto:{EMAIL}", False)]
     ccards = "".join(f'''<a class="cc rv" style="--d:{i * .07:.2f}s" href="{h}"{' target="_blank" rel="noopener"' if ext else ""}><span class="ic">{I[k]}</span><small>{t}</small><b>{v}</b><span class="sub">{s}</span></a>'''
                      for i, (k, t, s, v, h, ext) in enumerate(cc))
@@ -756,7 +755,7 @@ def notfound():
 
 def llms():
     L = [f"# {BRAND}", "", "> Dinner cruises and sunset cruises on the Mandovi River, Panjim, Goa, India. Book directly with the boat owners by WhatsApp or phone.", "",
-         f"- Phone / WhatsApp: {PHONE1}, {PHONE2}", f"- Email: {EMAIL}", "- Location: Panjim (Panaji), North Goa, India", "- Experience: 10+ years, 10,000+ guests, 24x7 support", "",
+         f"- Phone / WhatsApp: {PHONE1}", f"- Email: {EMAIL}", "- Location: Panjim (Panaji), North Goa, India", "- Experience: 10+ years, 10,000+ guests, 24x7 support", "",
          "## Dinner cruises (night, buffet dinner, DJ, Goan folk dance, 2 complimentary drinks on most packages)", ""]
     L += [f"- [{c[1]}]({DOMAIN}{curl(c)}): {inr(c[4])} per person" + (f" (was {inr(c[3])})" if c[3] else "") + f", {c[5]}, {c[2]}" for c in DINNER]
     L += ["", "## Sunset cruises (evening, 1 hour, Santa Monica Jetty, Panjim; DJ, folk dance, dance floor, sightseeing)", ""]

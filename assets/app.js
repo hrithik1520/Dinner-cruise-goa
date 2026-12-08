@@ -151,7 +151,7 @@
   var hh = document.querySelector(".hh");
   if (!hh) return;
   var cards = hh.querySelectorAll(".hh-card"), word = hh.querySelector(".hh-word"), badge = hh.querySelector(".hh-badge .t");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches, timer, user = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches, timer;
   function show(card) {
     if (card.classList.contains("on")) return;
     var k = card.getAttribute("data-k");
@@ -169,16 +169,29 @@
     if (reduce) swap(); else { word.classList.add("out"); setTimeout(swap, 300); }
   }
   cards.forEach(function (c) {
-    c.querySelector(".hh-tab").addEventListener("click", function () {
-      user = true; clearInterval(timer); show(c);
-      var dk = c.parentNode;
-      if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: c.offsetLeft - dk.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
-    });
+    c.querySelector(".hh-tab").addEventListener("click", function () { show(c); reveal(c); start(); });
   });
-  // Gentle auto-rotate until the visitor picks one
-  if (!reduce && window.innerWidth > 1180) timer = setInterval(function () {
-    if (user || document.hidden || window.scrollY > hh.offsetHeight * 0.5) return;
-    var i = [].indexOf.call(cards, hh.querySelector(".hh-card.on"));
-    show(cards[(i + 1) % cards.length]);
-  }, 6000);
+  function reveal(c) {
+    var dk = c.parentNode;
+    if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: c.offsetLeft - dk.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+  }
+  // Auto-slide on every screen; a tap restarts the clock, hover/focus pauses it
+  var paused = false;
+  function start() {
+    clearInterval(timer);
+    if (reduce) return;
+    timer = setInterval(function () {
+      if (paused || document.hidden || window.scrollY > hh.offsetHeight * 0.5) return;
+      var i = [].indexOf.call(cards, hh.querySelector(".hh-card.on")), n = cards[(i + 1) % cards.length];
+      show(n); reveal(n);
+    }, 5000);
+  }
+  var dock = hh.querySelector(".hh-dock");
+  if (window.matchMedia("(hover: hover)").matches) {
+    dock.addEventListener("mouseenter", function () { paused = true; });
+    dock.addEventListener("mouseleave", function () { paused = false; });
+  }
+  dock.addEventListener("focusin", function (e) { try { paused = e.target.matches(":focus-visible"); } catch (x) {} });
+  dock.addEventListener("focusout", function () { paused = false; });
+  start();
 })();
