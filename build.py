@@ -326,7 +326,7 @@ def home():
     gal = [("hero-night", "City lights on the Mandovi"), ("nirvana-sunset", "Golden hour"), ("swasthik-dinner", "Buffet under the stars"),
            ("princessa-dinner", "Dinner on deck"), ("vihaan-sunset", "Sunset sail"), ("luxury-dinner", "Luxury evenings"), ("carnival-sunset", "Music at dusk")]
     galhtml = "".join(f'<figure>{img(b, c, "(max-width:600px) 80vw, 440px")}<figcaption>{c}</figcaption></figure>' for b, c in gal)
-    body = f'''{hero("", "luxury-dinner", "Dinner cruise · Mandovi River, Panjim", "Dinner cruise under Goan *stars*",
+    body = f'''{hero("", "hero-dinner", "Dinner cruise · Mandovi River, Panjim", "Dinner cruise under Goan *stars*",
     "Buffet dinner, drinks, live DJ and Goan folk dance as Panjim glitters on the water — 2.5 hours on the Mandovi River. Sunset cruises too. Book direct, best price.",
     f'<a href="/dinner-cruise-goa/" class="btn sun">Explore dinner cruises {I["arrow"]}</a><a href="https://wa.me/{WA}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp us</a>', picker, alt="Luxury dinner cruise boat lit up at dusk on the Mandovi River, Goa")}
 {MARQUEE}
@@ -379,7 +379,7 @@ def home():
           {"@type": "WebSite", "name": BRAND, "url": DOMAIN + "/", "publisher": {"@id": DOMAIN + "/#org"}}]
     return page("/", "Dinner Cruise & Sunset Cruise in Goa from ₹500 | Cruise Goa",
                 f"Book a dinner cruise in Goa from {inr(dmin)} or a sunset cruise from {inr(smin)} on the Mandovi River, Panjim. Live DJ, Goan folk dance, buffet & drinks. Best direct price.",
-                body, ld, "luxury-dinner")
+                body, ld, "hero-dinner")
 
 INCL_DINNER = [("food", "Buffet dinner", "Appetisers plus veg & non-veg buffet."), ("glass", "2 complimentary drinks", "On most packages."),
                 ("music", "Live DJ", "Bollywood, Goan & party music."), ("dance", "Folk dance show", "Goan & Portuguese performances."),
