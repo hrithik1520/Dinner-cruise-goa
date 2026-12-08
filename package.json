@@ -1,8 +1,8 @@
 {
-  "name": "cruise-goa",
+  "name": "dinner-cruise-goa",
   "version": "1.0.0",
   "private": true,
-  "description": "Cruise Goa static website (cruisegoa.in): dinner and sunset cruises on the Mandovi, Panjim",
+  "description": "Dinner Cruise Goa static website (cruisegoa.in): dinner cruises on the Mandovi, Panjim",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

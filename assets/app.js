@@ -2,7 +2,7 @@
   var d = document, root = d.documentElement, WA = root.getAttribute("data-wa");
   root.classList.remove("no-js");
 
-  // Header + mobile bar + hero sunset on scroll
+  // Header shadow, mobile bar, hero parallax on scroll
   var hdr = d.querySelector(".hdr"), bar = d.querySelector(".mbar"), hero = d.querySelector(".hero"), tick = false;
   function onScroll() {
     var y = window.scrollY, h = hero ? hero.offsetHeight : 600;
@@ -15,14 +15,19 @@
   onScroll();
 
   // Mobile nav
-  var burger = d.querySelector(".burger");
-  burger && burger.addEventListener("click", function () {
-    var open = d.body.classList.toggle("nav-open");
-    burger.setAttribute("aria-expanded", open);
+  var burger = d.querySelector(".burger"), nav = d.getElementById("nav");
+  function setNav(open) {
+    d.body.classList.toggle("nav-open", open);
+    burger && burger.setAttribute("aria-expanded", open);
+    burger && burger.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (open && nav) { var f = nav.querySelector("a"); f && f.focus({ preventScroll: true }); }
+  }
+  burger && burger.addEventListener("click", function () { setNav(!d.body.classList.contains("nav-open")); });
+  d.querySelectorAll(".nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
+  d.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && d.body.classList.contains("nav-open")) { setNav(false); burger && burger.focus(); }
   });
-  d.querySelectorAll(".nav a").forEach(function (a) {
-    a.addEventListener("click", function () { d.body.classList.remove("nav-open"); burger && burger.setAttribute("aria-expanded", "false"); });
-  });
+  window.matchMedia("(min-width:901px)").addEventListener("change", function (m) { if (m.matches) setNav(false); });
 
   // Stars in hero
   var st = d.querySelector(".stars");
@@ -53,17 +58,6 @@
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
     d.querySelectorAll(".rv,.tl,[data-count]").forEach(function (el) { io.observe(el); });
   } else d.querySelectorAll(".rv,.tl").forEach(function (el) { el.classList.add("in"); });
-
-  // Filter tabs
-  d.querySelectorAll(".tabs button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var f = b.dataset.f;
-      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", x === b); });
-      (b.closest(".wrap") || d).querySelectorAll("[data-kind]").forEach(function (c) {
-        c.hidden = f !== "all" && (" " + c.dataset.kind + " ").indexOf(" " + f + " ") < 0;
-      });
-    });
-  });
 
   // Gallery lightbox
   var lb = d.querySelector("dialog.lb");
@@ -133,7 +127,7 @@
   form && form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = form.elements, msg =
-      "Hello Cruise Goa! I'd like to book:\n" +
+      "Hello Dinner Cruise Goa! I'd like to book:\n" +
       "Cruise: " + f.cruise.value + "\n" +
       "Date: " + f.date.value + "\n" +
       "Guests: " + f.guests.value + "\n" +
@@ -146,54 +140,3 @@
   var yr = d.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 })();
 
-// Home hero: cruise dock swaps background, headline word and badge
-(function () {
-  var hh = document.querySelector(".hh");
-  if (!hh) return;
-  var cards = hh.querySelectorAll(".hh-card"), word = hh.querySelector(".hh-word"), badge = hh.querySelector(".hh-badge .t");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches, timer;
-  function show(card) {
-    if (card.classList.contains("on")) return;
-    var k = card.getAttribute("data-k");
-    cards.forEach(function (c) {
-      var on = c === card;
-      c.classList.toggle("on", on);
-      c.querySelector(".hh-tab").setAttribute("aria-pressed", on);
-    });
-    hh.querySelectorAll(".hh-bg").forEach(function (b) {
-      var on = b.getAttribute("data-k") === k, im = b.querySelector("img");
-      if (on && im.loading === "lazy") im.loading = "eager";
-      b.classList.toggle("on", on);
-    });
-    function swap() { word.textContent = card.getAttribute("data-w"); badge.textContent = card.getAttribute("data-b"); word.classList.remove("out"); }
-    if (reduce) swap(); else { word.classList.add("out"); setTimeout(swap, 300); }
-  }
-  cards.forEach(function (c) {
-    c.querySelector(".hh-tab").addEventListener("click", function () { show(c); reveal(c); start(); });
-  });
-  function reveal(c) {
-    var dk = c.parentNode;
-    if (dk.scrollWidth <= dk.clientWidth) return;
-    var pad = parseFloat(getComputedStyle(dk).paddingLeft) || 0;
-    dk.scrollTo({ left: dk.scrollLeft + c.getBoundingClientRect().left - dk.getBoundingClientRect().left - pad, behavior: reduce ? "auto" : "smooth" });
-  }
-  // Auto-slide on every screen; a tap restarts the clock, hover/focus pauses it
-  var paused = false;
-  function start() {
-    clearInterval(timer);
-    if (reduce) return;
-    timer = setInterval(function () {
-      if (paused || document.hidden || window.scrollY > hh.offsetHeight * 0.5) return;
-      var i = [].indexOf.call(cards, hh.querySelector(".hh-card.on")), n = cards[(i + 1) % cards.length];
-      show(n); reveal(n);
-    }, 5000);
-  }
-  var dock = hh.querySelector(".hh-dock");
-  if (window.matchMedia("(hover: hover)").matches) {
-    dock.addEventListener("mouseenter", function () { paused = true; });
-    dock.addEventListener("mouseleave", function () { paused = false; });
-  }
-  dock.addEventListener("focusin", function (e) { try { paused = e.target.matches(":focus-visible"); } catch (x) {} });
-  dock.addEventListener("focusout", function () { paused = false; });
-  start();
-})();

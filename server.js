@@ -1,5 +1,5 @@
 // Zero-dependency static server for Hostinger Node.js hosting.
-// Mirrors .htaccess: 404 page, gzip, long cache for assets, security headers.
+// Mirrors .htaccess: old-URL 301 redirects, 404 page, gzip, long cache for assets, security headers.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -21,10 +21,9 @@ const TYPES = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".ico": "image/x-icon",
-  ".woff2": "font/woff2",
 };
 const COMPRESS = new Set([".html", ".css", ".js", ".json", ".xml", ".txt", ".svg"]);
-const LONG_CACHE = new Set([".webp", ".jpg", ".jpeg", ".png", ".woff2", ".css", ".js"]);
+const LONG_CACHE = new Set([".webp", ".jpg", ".jpeg", ".png", ".css", ".js"]);
 // Never serve source/config files or dotfiles (.git, .htaccess, ...).
 const BLOCKED = /(^|\/)\.|\.(py|md|pyc)$|^\/(package(-lock)?\.json|server\.js)$|__pycache__|node_modules/;
 
@@ -34,8 +33,12 @@ function send(req, res, status, file) {
     "Content-Type": TYPES[ext] || "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Cache-Control": LONG_CACHE.has(ext) ? "public, max-age=31536000, immutable" : "no-cache",
+    // Local preview: never cache, so design changes show on a normal reload.
+    // (Production long-cache rules live in .htaccess.) Set CACHE=1 to test the real headers.
+    "Cache-Control": process.env.CACHE && LONG_CACHE.has(ext) ? "public, max-age=31536000, immutable" : "no-store",
   };
+  // Purge anything the browser cached from earlier builds (localhost counts as a secure context).
+  if (!process.env.CACHE && ext === ".html") headers["Clear-Site-Data"] = '"cache"';
   let body = fs.readFileSync(file);
   if (COMPRESS.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
     body = zlib.gzipSync(body);
@@ -65,6 +68,17 @@ http
     }
     if (url.includes("\0") || BLOCKED.test(url)) return notFound(req, res);
 
+    // 301s from the old URL structure
+    const q = req.url.indexOf("?"), qs = q >= 0 ? req.url.slice(q) : "";
+    let to = null;
+    if (/^\/dinner-cruise-goa\/?$/.test(url)) to = "/cruises/";
+    else if (url.startsWith("/dinner-cruise-goa/")) to = "/cruises/" + url.slice(19);
+    else if (/^\/sunset-cruise-goa(\/.*)?$/.test(url)) to = "/cruises/";
+    if (to) {
+      res.writeHead(301, { Location: to + qs });
+      return res.end();
+    }
+
     const file = path.join(ROOT, path.normalize(url));
     if (!file.startsWith(ROOT)) return notFound(req, res);
 
@@ -77,8 +91,7 @@ http
     if (stat.isDirectory()) {
       // /faq -> /faq/ (same as Apache's DirectorySlash)
       if (!url.endsWith("/")) {
-        const q = req.url.indexOf("?");
-        res.writeHead(301, { Location: url + "/" + (q >= 0 ? req.url.slice(q) : "") });
+        res.writeHead(301, { Location: url + "/" + qs });
         return res.end();
       }
       const index = path.join(file, "index.html");
@@ -86,4 +99,4 @@ http
     }
     send(req, res, 200, file);
   })
-  .listen(PORT, () => console.log(`Cruise Goa running on port ${PORT}`));
+  .listen(PORT, () => console.log(`Dinner Cruise Goa running on port ${PORT}`));
