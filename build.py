@@ -50,9 +50,6 @@ I = {
     "shield": ic('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
     "users": ic('<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a3.5 3.5 0 0 1 0 7M22 21c0-3-1.5-5-4-5.7"/>'),
 }
-LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">'
-        '<circle cx="24" cy="24" r="23"/><circle cx="24" cy="21" r="6"/>'
-        '<path d="M10 31c3.5 0 3.5-2.2 7-2.2s3.5 2.2 7 2.2 3.5-2.2 7-2.2 3.5 2.2 7 2.2M13 36c2.75 0 2.75-1.8 5.5-1.8s2.75 1.8 5.5 1.8 2.75-1.8 5.5-1.8 2.75 1.8 5.5 1.8"/></svg>')
 WAVE = ('<svg viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path fill="{c}" d="M0 60c240 0 240-40 480-40s240 40 480 40 240-40 480-40 240 40 480 40 240-40 480-40 240 40 480 40v60H0z"/></svg>')
 
 # ---------- helpers ----------
@@ -219,7 +216,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
 def org_ld():
     return {
         "@type": ["TravelAgency", "LocalBusiness"], "@id": DOMAIN + "/#org", "name": BRAND, "url": DOMAIN + "/",
-        "logo": DOMAIN + "/img/brand/logo.webp", "image": DOMAIN + "/img/brand/og.jpg",
+        "logo": DOMAIN + "/img/brand/logo.webp", "image": DOMAIN + "/img/brand/og-cruise-goa.jpg",
         "telephone": PHONE1, "email": EMAIL, "priceRange": "₹500 – ₹3,999",
         "address": {"@type": "PostalAddress", "addressLocality": "Panjim", "addressRegion": "Goa", "postalCode": "403001", "addressCountry": "IN"},
         "areaServed": "Goa, India", "openingHours": "Mo-Su 00:00-23:59",
@@ -252,10 +249,10 @@ def page(path, title, desc, body, ld, hero_img):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/img/brand/og.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/img/brand/og-cruise-goa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png?v=2" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
