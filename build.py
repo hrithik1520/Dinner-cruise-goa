@@ -217,7 +217,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap">
 def org_ld():
     return {
         "@type": ["TravelAgency", "LocalBusiness"], "@id": DOMAIN + "/#org", "name": BRAND, "url": DOMAIN + "/",
-        "logo": DOMAIN + "/img/brand/logo.webp", "image": DOMAIN + "/img/brand/og-cruise-goa.jpg",
+        "logo": DOMAIN + "/img/brand/logo.webp", "image": DOMAIN + "/img/brand/og-cruise-goa-2.jpg",
         "telephone": PHONE1, "email": EMAIL, "priceRange": "₹500 – ₹3,999",
         "address": {"@type": "PostalAddress", "addressLocality": "Panjim", "addressRegion": "Goa", "postalCode": "403001", "addressCountry": "IN"},
         "areaServed": "Goa, India", "openingHours": "Mo-Su 00:00-23:59",
@@ -250,7 +250,7 @@ def page(path, title, desc, body, ld, hero_img):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/img/brand/og-cruise-goa.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}/img/brand/og-cruise-goa-2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=2" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">

@@ -122,7 +122,7 @@ python3 build.py && grep -rl "1,199" --include=*.html .    # replace with the OL
 
 ```
 img/
-├── brand/       logo.webp, logo-white.webp (header/footer), og-cruise-goa.jpg (preview image with logo, shown when a link is shared)
+├── brand/       logo.webp, logo-white.webp (header/footer), og-cruise-goa-2.jpg (preview image with logo, shown when a link is shared)
 │                logo.png, logo-white.png are the original masters (not used on the site)
 ├── hero/        hero-night, hero-sunset (big page banners), couple-yacht
 └── cruises/
