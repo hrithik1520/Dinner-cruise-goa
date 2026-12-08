@@ -173,7 +173,9 @@
   });
   function reveal(c) {
     var dk = c.parentNode;
-    if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: c.offsetLeft - dk.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+    if (dk.scrollWidth <= dk.clientWidth) return;
+    var pad = parseFloat(getComputedStyle(dk).paddingLeft) || 0;
+    dk.scrollTo({ left: dk.scrollLeft + c.getBoundingClientRect().left - dk.getBoundingClientRect().left - pad, behavior: reduce ? "auto" : "smooth" });
   }
   // Auto-slide on every screen; a tap restarts the clock, hover/focus pauses it
   var paused = false;

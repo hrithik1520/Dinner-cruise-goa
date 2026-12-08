@@ -530,13 +530,17 @@ section[style*="sand"] .why-img .chip{background:var(--sand)}
 .hh-go small{white-space:nowrap}.hh-card{flex:none}
 @media (max-width:1180px){.hh-bar{flex-direction:column-reverse;align-items:flex-start;gap:1.4rem}.hh-dock{max-width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin-right:0}.hh-dock::-webkit-scrollbar{display:none}.hh-card{scroll-snap-align:start}}
 @media (max-width:760px){
-  .hero.hh{padding:.5rem}
-  .hh-frame{min-height:calc(100svh - 1rem)}
-  .hh-in{padding:7.5rem 1.1rem 1.1rem}
+  /* full-bleed, content-height hero: no inset border, no empty band above the headline */
+  .hero.hh{padding:0;min-height:0}
+  .hh-frame{min-height:0}
+  .hh-in{padding:11.5rem 1.25rem 1.5rem}
+  .hh-frame::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 22%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.82) 100%)}
+  .hh h1,.hh .lead{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .hh .lead{color:#fff;font-size:1rem;line-height:1.6}
   .hh-bar{margin-top:1.6rem}
-  .hh-badge{top:5.4rem;left:1.1rem;right:auto;font-size:.6rem;padding:.5rem .8rem}
+  .hh-badge{top:5.6rem;left:1.25rem;right:auto;font-size:.66rem;letter-spacing:.16em;padding:.55rem .85rem;background:rgba(17,17,17,.6)}
   .hh h1{font-size:clamp(2.6rem,12vw,3.6rem)}
-  .hh-dock{scroll-padding-inline:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-1.1rem;padding-inline:1.1rem;width:calc(100% + 2.2rem)}
+  .hh-dock{scroll-padding-inline:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-1.25rem;padding-inline:1.25rem;width:calc(100% + 2.5rem);max-width:none}
   .hh-dock::-webkit-scrollbar{display:none}
   .hh-card{flex:none;scroll-snap-align:start}
   .hh .eyebrow{display:none}
@@ -551,7 +555,7 @@ section[style*="sand"] .why-img .chip{background:var(--sand)}
   /* active card must fit the visible dock: let the name wrap, compact price */
   .hh-card.on{max-width:100%}
   .hh-card.on .hh-tab{flex:1 1 auto;min-width:0;gap:.6rem}
-  .hh-card.on .hh-tab b{white-space:normal;font-size:1rem;line-height:1.15}
+  .hh-card.on .hh-tab b{white-space:normal;font-size:1.05rem;line-height:1.25;padding-bottom:1px}
   .hh-card.on .hh-tab img{width:40px;height:40px}
   .hh-go{gap:.6rem;padding:.5rem .5rem .5rem .7rem;flex:none}
   .hh-go b{font-size:1.1rem;white-space:nowrap}
