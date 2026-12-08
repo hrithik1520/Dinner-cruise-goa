@@ -10,7 +10,7 @@ BRAND = "Cruise Goa"
 PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
 WA = "917498419454"
 EMAIL = "cruisegoa25@gmail.com"
-VER = "25"
+VER = "26"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
     ("paradise", "Paradise Dinner Cruise", "2 hrs", 1900, 1199, "9:00 – 11:30 PM", "paradise-dinner", "Our most-booked night cruise"),
@@ -319,17 +319,49 @@ EVENING = [
 ]
 
 # ---------- pages ----------
+def home_hero():
+    """Home-only hero: inset frame, headline word that swaps per cruise, floating badge,
+    social proof bottom-left, cruise dock bottom-right. Subpages keep hero()."""
+    dmin = min(c[4] for c in DINNER); smin = min(c[4] for c in SUNSET)
+    lux = next(c for c in DINNER if c[0] == "luxury")
+    cats = [  # key, word, label, sub, price, url, bg, thumb, badge, bg alt
+        ("dinner", "under the stars", "Dinner Cruise", "2.5 hrs · buffet, DJ & drinks", f"from {inr(dmin)}", "/dinner-cruise-goa/", "hero-dinner", "nirvana-dinner",
+         "Boards 8:45 PM · Panjim jetty", "Dinner cruise boat lit up at dusk on the Mandovi River, Goa"),
+        ("sunset", "into the sunset", "Sunset Cruise", "1 hr · DJ & Goan folk dance", f"from {inr(smin)}", "/sunset-cruise-goa/", "hero-sunset", "paradise-sunset",
+         "Sails 5:45 PM · Santa Monica Jetty", "Sunset cruise sailing the Mandovi River at golden hour, Goa"),
+        ("luxury", "in quiet luxury", "Luxury Cruise", "3 hrs · premium & intimate", inr(lux[4]), curl(lux), "luxury-dinner", "luxury-dinner-1",
+         "8:00 – 11:00 PM · small groups", "Luxury dinner cruise on the Mandovi River, Goa"),
+    ]
+    bgs = "".join(
+        f'<div class="hh-bg{" on" if i == 0 else ""}" data-k="{k}">{img(bg, alt, "100vw", lazy=i > 0, big=True)}</div>'
+        for i, (k, w, l, sub, pr, u, bg, th, b, alt) in enumerate(cats))
+    dock = "".join(f'''<div class="hh-card{" on" if i == 0 else ""}" data-k="{k}" data-w="{w}" data-b="{b}">
+<button type="button" class="hh-tab" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="hh-word">{img(th, "", "120px")}<span><small>{sub.split(" · ")[0]}</small><b>{l}</b></span></button>
+<a class="hh-go" href="{u}"><span><small>{sub}</small><b>{pr}</b><em>per person</em></span><i aria-hidden="true">{I["arrow"]}</i><span class="sr">View {l}</span></a></div>'''
+        for i, (k, w, l, sub, pr, u, bg, th, b, alt) in enumerate(cats))
+    faces = "".join(img(t, "", "48px") for t in ("paradise-dinner-1", "swasthik-dinner", "nirvana-sunset"))
+    return f'''<section class="hero hh" aria-label="Cruise Goa">
+<div class="hh-frame">
+<div class="hero-bg">{bgs}</div>
+<div class="hh-badge" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="t">{cats[0][8]}</span></div>
+<div class="hh-in">
+<div class="hh-copy"><span class="eyebrow">Dinner &amp; sunset cruises · Mandovi River, Panjim</span>
+<h1>{words("Sail the Mandovi")}<br><span class="w"><span style="animation-delay:.55s"><em id="hh-word" class="hh-word">{cats[0][1]}</em></span></span></h1>
+<p class="lead">Buffet dinner, drinks, live DJ and Goan folk dance as Panjim glitters on the water. Sunset and luxury cruises too — book direct with the boat owners, best price.</p>
+<div class="ctas"><a href="/dinner-cruise-goa/" class="btn sun">Explore cruises {I["arrow"]}</a><a href="https://wa.me/{WA}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp us</a></div>
+</div>
+<div class="hh-bar"><div class="hh-proof"><span class="faces" aria-hidden="true">{faces}</span><span><b>10K+ guests</b> have sailed with us</span></div>
+<div class="hh-dock" role="group" aria-label="Choose a cruise">{dock}</div></div>
+</div></div>
+</section>'''
+
+
 def home():
     dmin = min(c[4] for c in DINNER); smin = min(c[4] for c in SUNSET)
-    picker = f'''<div class="picker">
-<a class="pick" href="/dinner-cruise-goa/"><small>Night · 2.5 hrs</small><b>Dinner Cruise</b><span>from <strong>{inr(dmin)}</strong></span></a>
-<a class="pick" href="/sunset-cruise-goa/"><small>Evening · 1 hr</small><b>Sunset Cruise</b><span>from <strong>{inr(smin)}</strong></span></a></div>'''
     gal = [("hero-night", "City lights on the Mandovi"), ("nirvana-sunset", "Golden hour"), ("swasthik-dinner", "Buffet under the stars"),
            ("princessa-dinner", "Dinner on deck"), ("vihaan-sunset", "Sunset sail"), ("luxury-dinner", "Luxury evenings"), ("carnival-sunset", "Music at dusk")]
     galhtml = "".join(f'<figure>{img(b, c, "(max-width:600px) 80vw, 440px")}<figcaption>{c}</figcaption></figure>' for b, c in gal)
-    body = f'''{hero("", "hero-dinner", "Dinner cruise · Mandovi River, Panjim", "Dinner cruise under Goan *stars*",
-    "Buffet dinner, drinks, live DJ and Goan folk dance as Panjim glitters on the water — 2.5 hours on the Mandovi River. Sunset cruises too. Book direct, best price.",
-    f'<a href="/dinner-cruise-goa/" class="btn sun">Explore dinner cruises {I["arrow"]}</a><a href="https://wa.me/{WA}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp us</a>', picker, alt="Luxury dinner cruise boat lit up at dusk on the Mandovi River, Goa")}
+    body = f'''{home_hero()}
 {MARQUEE}
 <section class="sec" id="experiences"><div class="wrap">
 <div class="sec-head rv"><span class="eyebrow">Two ways to sail</span><h2>Choose your <em>evening</em></h2>

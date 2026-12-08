@@ -145,3 +145,40 @@
 
   var yr = d.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+// Home hero: cruise dock swaps background, headline word and badge
+(function () {
+  var hh = document.querySelector(".hh");
+  if (!hh) return;
+  var cards = hh.querySelectorAll(".hh-card"), word = hh.querySelector(".hh-word"), badge = hh.querySelector(".hh-badge .t");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches, timer, user = false;
+  function show(card) {
+    if (card.classList.contains("on")) return;
+    var k = card.getAttribute("data-k");
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle("on", on);
+      c.querySelector(".hh-tab").setAttribute("aria-pressed", on);
+    });
+    hh.querySelectorAll(".hh-bg").forEach(function (b) {
+      var on = b.getAttribute("data-k") === k, im = b.querySelector("img");
+      if (on && im.loading === "lazy") im.loading = "eager";
+      b.classList.toggle("on", on);
+    });
+    function swap() { word.textContent = card.getAttribute("data-w"); badge.textContent = card.getAttribute("data-b"); word.classList.remove("out"); }
+    if (reduce) swap(); else { word.classList.add("out"); setTimeout(swap, 300); }
+  }
+  cards.forEach(function (c) {
+    c.querySelector(".hh-tab").addEventListener("click", function () {
+      user = true; clearInterval(timer); show(c);
+      var dk = c.parentNode;
+      if (dk.scrollWidth > dk.clientWidth) dk.scrollTo({ left: c.offsetLeft - dk.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+  // Gentle auto-rotate until the visitor picks one
+  if (!reduce && window.innerWidth > 1180) timer = setInterval(function () {
+    if (user || document.hidden || window.scrollY > hh.offsetHeight * 0.5) return;
+    var i = [].indexOf.call(cards, hh.querySelector(".hh-card.on"));
+    show(cards[(i + 1) % cards.length]);
+  }, 6000);
+})();
