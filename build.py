@@ -4,12 +4,12 @@ import datetime
 import json, os, html, re
 from PIL import Image
 
-DOMAIN = "https://goacruising.com"   # change before deploy
+DOMAIN = "https://cruisegoa.in"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Cruise Goa"
 PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
 WA = "917498419454"
-EMAIL = "info@goacruising.com"
+EMAIL = "cruisegoa25@gmail.com"
 VER = "25"
 
 DINNER = [  # id, name, hours, was, now, time, img, note

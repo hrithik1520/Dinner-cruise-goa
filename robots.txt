@@ -92,4 +92,4 @@ Allow: /
 User-agent: Diffbot
 Allow: /
 
-Sitemap: https://goacruising.com/sitemap.xml
+Sitemap: https://cruisegoa.in/sitemap.xml
