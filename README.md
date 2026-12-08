@@ -232,3 +232,16 @@ Note: the boarding point shown for each cruise comes from `jetty_of()`. Sunset c
 4. Open the live site on a phone and a desktop and check prices, timings and the WhatsApp booking button.
 
 Never commit passwords or server login details to this repository.
+
+## Deploying on Hostinger (Node.js app)
+
+The site is prebuilt static HTML. `package.json` + `server.js` let Hostinger's
+Node.js hosting serve it with no dependencies:
+
+- Entry file: `server.js` · Start command: `npm start` · Node 18+
+- Build command: none needed (`npm run build` is a no-op)
+- The server reads `PORT` from the environment, serves `404.html` for missing
+  pages, gzips text, caches assets for a year and never serves `build.py`,
+  `README.md`, `server.js`, `package.json` or dotfiles.
+
+On regular (Apache) web hosting just upload the files; `.htaccess` applies.
