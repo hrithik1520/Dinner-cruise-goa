@@ -360,7 +360,7 @@ section[style*="sand"] .why-img .chip{background:var(--sand)}
   .pick+.pick{padding-left:.9rem}
   .pick b{font-size:1.15rem}
   .pick span{font-size:.76rem}
-  .hero .ctas .btn{flex:1}
+  .hero .ctas .btn{flex:1 1 100%}
   .feats{grid-template-columns:1fr}
   .feat,.feat:nth-child(even),.feat:not(:nth-child(3n+1)){padding:1.8rem 0;border-left:0}
   .fg{grid-template-columns:1fr}

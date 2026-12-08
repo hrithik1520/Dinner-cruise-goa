@@ -9,7 +9,7 @@ BRAND = "Cruise Goa"
 PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
 WA = "917498419454"
 EMAIL = "info@goacruising.com"
-VER = "22"
+VER = "24"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
     ("paradise", "Paradise Dinner Cruise", "2 hrs", 1900, 1199, "9:00 – 11:30 PM", "paradise-dinner", "Our most-booked night cruise"),
@@ -69,8 +69,8 @@ def dims(name):
     return SIZES[name]
 
 def img(base, alt, sizes="(max-width:600px) 100vw, 400px", lazy=True, cls="", big=False):
-    ws = ["640", "1200"] + (["1920"] if big else [])
     p = ipath(base)
+    ws = ["640", "1200"] + (["1920"] if big and os.path.exists(f"img/{p}-1920.webp") else [])
     srcset = ", ".join(f"/img/{p}-{w}.webp {dims(f'{p}-{w}.webp')[0]}w" for w in ws)
     w, h = dims(f"{p}-1200.webp")
     extra = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
@@ -236,7 +236,7 @@ def page(path, title, desc, body, ld, hero_img):
     url = DOMAIN + path
     graph = json.dumps({"@context": "https://schema.org", "@graph": [org_ld()] + ld}, ensure_ascii=False, separators=(",", ":"))
     hero_img = ipath(hero_img) if hero_img else hero_img
-    pre = f'<link rel="preload" as="image" href="/img/{hero_img}-1200.webp" imagesrcset="/img/{hero_img}-640.webp 640w, /img/{hero_img}-1200.webp 1200w, /img/{hero_img}-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">' if hero_img else ""
+    pre = f'<link rel="preload" as="image" href="/img/{hero_img}-1200.webp" imagesrcset="/img/{hero_img}-640.webp 640w, /img/{hero_img}-1200.webp 1200w{f', /img/{hero_img}-1920.webp 1920w' if os.path.exists(f'img/{hero_img}-1920.webp') else ''}" imagesizes="100vw" fetchpriority="high">' if hero_img else ""
     return f'''<!DOCTYPE html>
 <html lang="en-IN" class="no-js" data-wa="{WA}">
 <head>
@@ -280,9 +280,9 @@ def words(text, start=0.25):
         out.append(f'<span class="w"><span style="animation-delay:{start + i * 0.09:.2f}s">{inner}</span></span>')
     return " ".join(out)
 
-def hero(cls, bg, eyebrow, h1, lead, ctas, extra="", crumbs=""):
+def hero(cls, bg, eyebrow, h1, lead, ctas, extra="", crumbs="", alt="Cruise boat on the Mandovi River in Goa at sunset"):
     return f'''<section class="hero{cls}">
-<div class="hero-bg">{img(bg, "Cruise boat on the Mandovi River in Goa at sunset", "100vw", lazy=False, big=True)}</div>
+<div class="hero-bg">{img(bg, alt, "100vw", lazy=False, big=True)}</div>
 <div class="stars" aria-hidden="true"></div>
 <div class="wrap hero-in">{crumbs}<span class="eyebrow">{eyebrow}</span>
 <h1>{words(h1)}</h1>
@@ -321,14 +321,14 @@ EVENING = [
 def home():
     dmin = min(c[4] for c in DINNER); smin = min(c[4] for c in SUNSET)
     picker = f'''<div class="picker">
-<a class="pick" href="/sunset-cruise-goa/"><small>Evening · 1 hr</small><b>Sunset Cruise</b><span>from <strong>{inr(smin)}</strong></span></a>
-<a class="pick" href="/dinner-cruise-goa/"><small>Night · 2.5 hrs</small><b>Dinner Cruise</b><span>from <strong>{inr(dmin)}</strong></span></a></div>'''
+<a class="pick" href="/dinner-cruise-goa/"><small>Night · 2.5 hrs</small><b>Dinner Cruise</b><span>from <strong>{inr(dmin)}</strong></span></a>
+<a class="pick" href="/sunset-cruise-goa/"><small>Evening · 1 hr</small><b>Sunset Cruise</b><span>from <strong>{inr(smin)}</strong></span></a></div>'''
     gal = [("hero-night", "City lights on the Mandovi"), ("nirvana-sunset", "Golden hour"), ("swasthik-dinner", "Buffet under the stars"),
            ("princessa-dinner", "Dinner on deck"), ("vihaan-sunset", "Sunset sail"), ("luxury-dinner", "Luxury evenings"), ("carnival-sunset", "Music at dusk")]
     galhtml = "".join(f'<figure>{img(b, c, "(max-width:600px) 80vw, 440px")}<figcaption>{c}</figcaption></figure>' for b, c in gal)
-    body = f'''{hero("", "hero-sunset", "Mandovi River · Panjim, Goa", "Sail into a Goan *sunset*",
-    "Dinner cruises and sunset cruises on the Mandovi River — live music, Goan folk dance, buffet dinner and the city glittering on the water. Book direct, best price.",
-    f'<a href="#cruises" class="btn sun">Explore cruises {I["arrow"]}</a><a href="https://wa.me/{WA}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp us</a>', picker)}
+    body = f'''{hero("", "luxury-dinner", "Dinner cruise · Mandovi River, Panjim", "Dinner cruise under Goan *stars*",
+    "Buffet dinner, drinks, live DJ and Goan folk dance as Panjim glitters on the water — 2.5 hours on the Mandovi River. Sunset cruises too. Book direct, best price.",
+    f'<a href="/dinner-cruise-goa/" class="btn sun">Explore dinner cruises {I["arrow"]}</a><a href="https://wa.me/{WA}" class="btn ghost" target="_blank" rel="noopener">{I["wa"]} WhatsApp us</a>', picker, alt="Luxury dinner cruise boat lit up at dusk on the Mandovi River, Goa")}
 {MARQUEE}
 <section class="sec" id="experiences"><div class="wrap">
 <div class="sec-head rv"><span class="eyebrow">Two ways to sail</span><h2>Choose your <em>evening</em></h2>
@@ -379,7 +379,7 @@ def home():
           {"@type": "WebSite", "name": BRAND, "url": DOMAIN + "/", "publisher": {"@id": DOMAIN + "/#org"}}]
     return page("/", "Dinner Cruise & Sunset Cruise in Goa from ₹500 | Cruise Goa",
                 f"Book a dinner cruise in Goa from {inr(dmin)} or a sunset cruise from {inr(smin)} on the Mandovi River, Panjim. Live DJ, Goan folk dance, buffet & drinks. Best direct price.",
-                body, ld, "hero-sunset")
+                body, ld, "luxury-dinner")
 
 INCL_DINNER = [("food", "Buffet dinner", "Appetisers plus veg & non-veg buffet."), ("glass", "2 complimentary drinks", "On most packages."),
                 ("music", "Live DJ", "Bollywood, Goan & party music."), ("dance", "Folk dance show", "Goan & Portuguese performances."),
