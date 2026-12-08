@@ -9,7 +9,7 @@ BRAND = "Cruise Goa"
 PHONE1, PHONE2 = "+91 7498419454", "+91 7666845198"
 WA = "917498419454"
 EMAIL = "info@goacruising.com"
-VER = "24"
+VER = "25"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
     ("paradise", "Paradise Dinner Cruise", "2 hrs", 1900, 1199, "9:00 – 11:30 PM", "paradise-dinner", "Our most-booked night cruise"),
@@ -364,7 +364,7 @@ def home():
 <div class="gal" tabindex="0" aria-label="Photo gallery">{galhtml}</div>
 <div class="wrap more rv"><a class="btn line" href="/gallery/">View full gallery {I["arrow"]}</a></div></section>
 <section class="sec" style="background:var(--sand)"><div class="wrap why">
-<div class="why-img rv">{img("couple-yacht", "Couple enjoying a cruise in Goa", "(max-width:980px) 100vw, 600px")}<div class="chip"><b>10K+</b><span>guests have sailed with us — couples, families and office parties.</span></div></div>
+<div class="why-img rv">{img("paradise-dinner-1", "Dinner cruise boat lit up under the Panjim cable bridge at dusk on the Mandovi River", "(max-width:980px) 100vw, 600px")}<div class="chip"><b>10K+</b><span>guests have sailed with us — couples, families and office parties.</span></div></div>
 <div class="rv" style="--d:.1s"><span class="eyebrow">Why book with us</span><h2>Direct from the <em>boat owners</em></h2>
 <ul class="checks">
 <li><div><b>Best price, no middlemen</b><span>Book direct and save up to 50% on listed prices.</span></div></li>

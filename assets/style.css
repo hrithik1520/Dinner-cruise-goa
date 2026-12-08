@@ -328,7 +328,7 @@ section[style*="sand"] .why-img .chip{background:var(--sand)}
   .tl li:nth-child(3){padding-left:0;border-left:0}
   .tl li:nth-child(3)::before{left:0}
   .foot .wrap{grid-template-columns:1fr 1fr}
-  .why-img{aspect-ratio:4/3}
+  .why-img{aspect-ratio:auto}.why-img img{aspect-ratio:4/3;height:auto}.why-img .chip{position:static;max-width:none;padding:1rem 0 0}
   .exp{min-height:520px}
 }
 @media (max-width:860px){
