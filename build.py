@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Dinner Cruise Goa"
 PHONE1 = "+91 7666845198"; WA = "917666845198"; EMAIL = "cruisegoa25@gmail.com"
 TEL = PHONE1.replace(" ", "")
-VER = "54"
+VER = "60"
 THEME = "#F4F4FB"
 OG = "/img/brand/og-dinner-cruise-goa.jpg"
 
@@ -71,7 +71,7 @@ MARK = ('<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><rect width="40"
         '<path d="M7 31c3 0 3-2.2 6.5-2.2S17 31 20 31s3-2.2 6.5-2.2S30 31 33 31" fill="none" stroke="#2a0e1f" stroke-width="2.6" stroke-linecap="round"/></svg>')
 
 def wordmark(cls="brand"):
-    return f'<a class="{cls}" href="/" aria-label="{BRAND} — home"><span class="wm">Dinner Cruise <i>Goa</i></span></a>'
+    return f'<a class="{cls}" href="/" aria-label="{BRAND} — home"><img class="logo" src="/img/brand/logo-full-112.webp" srcset="/img/brand/logo-full-56.webp 177w, /img/brand/logo-full-112.webp 354w, /img/brand/logo-full-168.webp 531w" sizes="(max-width:600px) 138px, 164px" width="354" height="112" alt="{BRAND}" decoding="async"></a>'
 
 # ---------- helpers ----------
 e = html.escape
@@ -235,7 +235,7 @@ FOOTER = f'''<footer class="ftr">
 def org_ld():
     return {
         "@type": ["TravelAgency", "LocalBusiness"], "@id": DOMAIN + "/#org", "name": BRAND, "url": DOMAIN + "/",
-        "logo": DOMAIN + "/img/brand/logo.png", "image": DOMAIN + OG,
+        "logo": DOMAIN + "/img/brand/logo-full.png", "image": DOMAIN + OG,
         "telephone": PHONE1, "email": EMAIL, "priceRange": f"{inr(LO)} – {inr(HI)}",
         "address": {"@type": "PostalAddress", "addressLocality": "Panjim", "addressRegion": "Goa", "postalCode": "403001", "addressCountry": "IN"},
         "areaServed": "Goa, India", "openingHours": "Mo-Su 00:00-23:59",
@@ -297,7 +297,7 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(og_alt)}"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{DOMAIN}{og_img}"><meta name="twitter:image:alt" content="{e(og_alt)}">
-<link rel="icon" href="/favicon.png?v=5" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="icon" href="/favicon.png?v=6" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -688,6 +688,12 @@ def write(rel, s):
     open(p, "w", encoding="utf-8").write(s)
 
 if __name__ == "__main__":
+    try:  # default brand card (home page + schema image), same style as the per-page cards
+        import og
+        og.card(ROOT, os.path.join(ROOT, "img/hero/hero-night-1200.webp"), os.path.join(ROOT, OG.lstrip("/")),
+                "Dine on the river,", "dance under the stars", f"Mandovi River · Panjim · From {inr(LO)}", DOMAIN.split("//")[1])
+    except ImportError:
+        pass
     write("index.html", home())
     for slug, h in [cruises_page(), faq_page(), gallery_page(), contact_page()] + [detail_page(c) for c in DINNER]:
         write(slug.strip("/") + "/index.html", h)

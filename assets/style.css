@@ -79,6 +79,8 @@ svg{width:1.1em;height:1.1em;flex:none}
 .hdr.solid{background:rgba(244,244,251,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:0}
 .hdr-in{max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:flex;align-items:center;min-height:44px;text-decoration:none;position:relative;z-index:2}
+.logo{display:block;height:52px;width:auto}
+.ftr-brand .logo{height:68px}
 .wm{font-weight:800;font-size:21px;letter-spacing:-.035em;white-space:nowrap}
 .wm i{font-family:var(--serif);font-weight:400;font-size:1.22em;color:var(--hib-ink);letter-spacing:0;margin-left:1px}
 .nav{display:flex;align-items:center;gap:30px}
@@ -452,6 +454,7 @@ html:not(.no-js) .rv{opacity:0;transform:translateY(28px);transition:opacity .8s
   body{font-size:16px}
   .hdr-in{height:64px}
   .wm{font-size:19px}
+  .logo{height:46px}
   .hero{padding-top:104px}
   .hero h1{font-size:clamp(40px,11.5vw,56px)}
   .hero.sub h1{font-size:clamp(36px,10vw,48px)}
@@ -502,6 +505,7 @@ html:not(.no-js) .rv{opacity:0;transform:translateY(28px);transition:opacity .8s
 }
 @media (max-width:380px){
   .wm{font-size:17px}
+  .logo{height:44px}
   .boat-meta dd{font-size:14px}
   .spec-facts{grid-template-columns:1fr}
   .spec-facts li{border-right:0;border-bottom:2px dashed var(--line)}

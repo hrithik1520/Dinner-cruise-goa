@@ -62,9 +62,13 @@ def card(root, photo, out, title, accent, detail, domain):
     d = ImageDraw.Draw(im)
     x = 72
 
-    logo = Image.open(os.path.join(root, "img/brand/logo.png")).convert("RGBA").resize((84, 84), Image.LANCZOS)
-    im.paste(logo, (x, 60), logo)
-    d.text((x + 104, 102), "Dinner Cruise Goa", font=_font(root, "bricolage.woff2", 38, 700), fill=WHITE, anchor="lm")
+    # full wordmark has black text, so it sits on a white plate to read on any photo
+    logo = Image.open(os.path.join(root, "img/brand/logo-full.png")).convert("RGBA")
+    lh = 76
+    logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
+    px, py = 22, 14
+    d.rounded_rectangle((x, 52, x + logo.width + 2 * px, 52 + lh + 2 * py), radius=20, fill=WHITE)
+    im.paste(logo, (x + px, 52 + py), logo)
 
     size = 76
     while True:
