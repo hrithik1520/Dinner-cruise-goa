@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Dinner Cruise Goa"
 PHONE1 = "+91 7666845198"; WA = "917666845198"; EMAIL = "cruisegoa25@gmail.com"
 TEL = PHONE1.replace(" ", "")
-VER = "45"
-THEME = "#101c3a"
+VER = "53"
+THEME = "#F4F4FB"
 OG = "/img/brand/og-dinner-cruise-goa.jpg"
 
 DINNER = [  # id, name, hours, was, now, time, img, note
@@ -268,7 +268,7 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
     if hero_img:
         h = ipath(hero_img)
         big = f", /img/{h}-1920.webp 1920w" if os.path.exists(os.path.join(ROOT, f"img/{h}-1920.webp")) else ""
-        pre = f'<link rel="preload" as="image" href="/img/{h}-1200.webp" imagesrcset="/img/{h}-640.webp 640w, /img/{h}-1200.webp 1200w{big}" imagesizes="100vw" fetchpriority="high">'
+        pre = f'<link rel="preload" as="image" href="/img/{h}-1200.webp" imagesrcset="/img/{h}-640.webp 640w, /img/{h}-1200.webp 1200w{big}" imagesizes="(max-width:900px) 100vw, 50vw" fetchpriority="high">'
     return f'''<!DOCTYPE html>
 <html lang="en-IN" class="no-js" data-wa="{WA}">
 <head>
@@ -286,8 +286,8 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png?v=5" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
-<link rel="preload" href="/assets/fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
 {pre}
 <link rel="stylesheet" href="/assets/style.css?v={VER}">
 <script type="application/ld+json">{graph}</script>
@@ -299,6 +299,7 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
 </main>
 {FOOTER}
 <script src="/assets/app.js?v={VER}" defer></script>
+<script type="module" src="/assets/motion.js?v={VER}"></script>
 </body>
 </html>
 '''
@@ -311,9 +312,11 @@ def words(text, start=0.2):
         out.append(f'<span class="w"><span style="animation-delay:{start + i * 0.08:.2f}s">{inner}</span></span>')
     return " ".join(out)
 
-def hero(cls, bg, eyebrow, h1, lead, ctas, extra="", crumbs_html="", alt="Dinner cruise boat lit up on the Mandovi River in Goa at night"):
+def hero(cls, bg, eyebrow, h1, lead, ctas, extra="", crumbs_html="", trust=(), alt="Dinner cruise boat lit up on the Mandovi River in Goa at night"):
+    ticker = "".join(f'<span>{t}</span>{I["star"]}' for t in ["Buffet dinner", "2 drinks included", "Live DJ", "Goan folk dance", "Panjim jetty", "Every night of the year"])
+    trust_html = ('<ul class="hero-trust">' + "".join(f'<li>{I["check"]}{t}</li>' for t in trust) + "</ul>") if trust else ""
     return f'''<section class="hero{cls}">
-<div class="hero-bg">{img(bg, alt, "100vw", lazy=False, big=True)}</div>
+<div class="az" aria-hidden="true"></div>
 <div class="wrap hero-in">
 <div class="hero-copy">
 {crumbs_html}
@@ -321,10 +324,15 @@ def hero(cls, bg, eyebrow, h1, lead, ctas, extra="", crumbs_html="", alt="Dinner
 <h1>{words(h1)}</h1>
 <p class="lead">{lead}</p>
 <div class="ctas">{ctas}</div>
-</div>
+{trust_html}</div>
+<figure class="hero-arch">
+<div class="arch-img hero-bg">{img(bg, alt, "(max-width:900px) 100vw, 50vw", lazy=False, big=True)}</div>
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#sealp" textLength="287" lengthAdjust="spacing">PANJIM · MANDOVI RIVER · GOA · EVERY NIGHT · </textPath></text><path class="seal-star" d="M60 44l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></svg>
+</figure>
 {extra}
 </div>
-</section>'''
+</section>
+<div class="marquee" aria-hidden="true"><div class="mq-track">{ticker}{ticker}</div></div>'''
 
 # ---------- shared content ----------
 INCL = [
@@ -375,7 +383,8 @@ def home():
 </dl>'''
     ctas = f'<a class="btn" href="/cruises/">Compare cruises {I["arrow"]}</a><a class="btn ghost-l" href="https://wa.me/{WA}" target="_blank" rel="noopener">{I["wa"]} WhatsApp</a>'
     h = hero(" home", "hero-dinner", "Panjim · every night of the year", "Dine on the *river*, dance under the *stars*",
-             f"Six dinner cruises on Goa's Mandovi River — buffet, drinks, live DJ and Goan folk dance. From {inr(LO)} per person, booked direct.", ctas, ticket)
+             f"Six dinner cruises on Goa's Mandovi River — buffet, drinks, live DJ and Goan folk dance. From {inr(LO)} per person, booked direct.", ctas, ticket,
+             trust=("Instant WhatsApp confirmation", "Small deposit to reserve"))
     why = "".join(f'<li class="rv" style="--d:{i * .07:.2f}s"><span class="ck">{i + 1:02d}</span><div><b>{t}</b><p>{p}</p></div></li>' for i, (t, p) in enumerate(WHY))
     strip = [("hero-night", "Panjim lights from the river"), ("swasthik-dinner", "Swasthik dinner cruise"), ("princessa-dinner", "Princessa dinner deck"),
              ("luxury-dinner", "Luxury dinner cruise"), ("nirvana-dinner", "Nirvana by night"), ("vihaan-dinner", "Vihaan dinner cruise"), ("paradise-dinner", "Paradise dinner cruise")]
