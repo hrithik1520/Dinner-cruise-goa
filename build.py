@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Dinner Cruise Goa"
 PHONE1 = "+91 7666845198"; WA = "917666845198"; EMAIL = "cruisegoa25@gmail.com"
 TEL = PHONE1.replace(" ", "")
-VER = "60"
+VER = "61"
 THEME = "#F4F4FB"
 OG = "/img/brand/og-dinner-cruise-goa.jpg"
 
@@ -297,7 +297,7 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(og_alt)}"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{DOMAIN}{og_img}"><meta name="twitter:image:alt" content="{e(og_alt)}">
-<link rel="icon" href="/favicon.png?v=6" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<link rel="icon" href="/favicon.png?v=7" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=7">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
