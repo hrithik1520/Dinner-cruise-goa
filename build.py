@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "Dinner Cruise Goa"
 PHONE1 = "+91 7666845198"; WA = "917666845198"; EMAIL = "cruisegoa25@gmail.com"
 TEL = PHONE1.replace(" ", "")
-VER = "53"
+VER = "54"
 THEME = "#F4F4FB"
 OG = "/img/brand/og-dinner-cruise-goa.jpg"
 
@@ -261,8 +261,20 @@ def crumbs(*trail):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<i>/</i>'.join(parts) + "</nav>"
 
 # ---------- page shell ----------
-def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-preview:large"):
+def og_card(path, photo, title, accent, detail, alt):
+    """Render a 1200x630 social card for this page; returns (url path, alt). Falls back to the brand card."""
+    slug = path.strip("/").replace("/", "-") or "home"
+    rel = f"/img/og/{slug}.jpg"
+    try:
+        import og
+        og.card(ROOT, os.path.join(ROOT, f"img/{ipath(photo)}-1200.webp"), os.path.join(ROOT, rel.lstrip("/")), title, accent, detail, DOMAIN.split("//")[1])
+        return rel, alt
+    except ImportError:
+        return OG, alt
+
+def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-preview:large", og=None):
     url = DOMAIN + path
+    og_img, og_alt = og or (OG, f"{BRAND} – dinner cruise on the Mandovi River, Panjim")
     graph = json.dumps({"@context": "https://schema.org", "@graph": [org_ld()] + ld}, ensure_ascii=False, separators=(",", ":"))
     pre = ""
     if hero_img:
@@ -281,9 +293,10 @@ def page(path, title, desc, body, ld, hero_img, robots="index,follow,max-image-p
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}{OG}">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{DOMAIN}{og_img}"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(og_alt)}"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{DOMAIN}{og_img}"><meta name="twitter:image:alt" content="{e(og_alt)}">
 <link rel="icon" href="/favicon.png?v=5" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -456,7 +469,8 @@ def cruises_page():
     ld = [items_ld(DINNER), faq_ld(FAQ_DINNER), crumbs_ld(("Dinner Cruises", "/cruises/"))]
     return "/cruises/", page("/cruises/", f"Compare {len(DINNER)} Goa Dinner Cruises – Prices & Timings",
                 f"Every dinner cruise in Panjim side by side: timings, duration and direct prices from {inr(LO)} to {inr(HI)}. Buffet, drinks, DJ and folk show on all {len(DINNER)} boats.",
-                body, ld, "hero-night")
+                body, ld, "hero-night",
+                og=og_card("/cruises/", "hero-night", f"Compare {len(DINNER)} cruises", "on the Mandovi", f"Prices {inr(LO)} – {inr(HI)} · Timings · Panjim", f"Goa dinner cruise boats lit up at night on the Mandovi River"))
 
 CRUISE_PHOTOS = {
     "luxury-dinner": ["RA11 lit up on the Mandovi at night", "The pool and top deck from above", "The main dining lounge", "The banquet hall", "Velvet lounge seating", "The pool with a river view"],
@@ -533,7 +547,8 @@ def detail_page(c):
     ld = [prod, faq_ld(FAQ_DINNER), crumbs_ld(("Dinner Cruises", "/cruises/"), (name, u))]
     return u, page(u, f"{name} Goa – {inr(now)} per person, {hrs}",
                    META_DESC[c[0]],
-                   body, ld, bg)
+                   body, ld, bg,
+                   og=og_card(u, im, " ".join(name.split()[:-1]), name.split()[-1].lower() + " in Goa", f"{inr(now)} per person · {hrs} · {time}", f"{name} on the Mandovi River, Panjim, Goa"))
 
 def faq_page():
     chips = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in FAQ_CATS)
@@ -555,7 +570,8 @@ def faq_page():
     ld = [faq_ld(range(len(FAQ_ALL))), crumbs_ld(("FAQ", "/faq/"))]
     return "/faq/", page("/faq/", f"Goa Dinner Cruise FAQ – Timings, Food, Kids & Refunds",
                          "Everything to know before you board: what time to reach the Panjim jetty, what's on the buffet, drinks, kids' prices, dress code, payment and cancellation.",
-                         body, ld, "hero-night")
+                         body, ld, "hero-night",
+                         og=og_card("/faq/", "couple-yacht", "Before you board", "everything to know", "Timings · Food · Kids · Refunds", "Couple on a Goa river cruise deck at sunset"))
 
 GALLERY = [
     ("hero-night", "Panjim lights from the river"), ("nirvana-dinner", "Nirvana by night"), ("couple-yacht", "Evenings for two"),
@@ -580,7 +596,8 @@ def gallery_page():
           crumbs_ld(("Gallery", "/gallery/"))]
     return "/gallery/", page("/gallery/", f"Goa Dinner Cruise Photos – Boats, Buffet & Night Shows",
                              "See the boats before you book: lit-up decks, the buffet spread, the DJ floor and Goan folk dancers on the Mandovi River at night in Panjim.",
-                             body, ld, "hero-dinner")
+                             body, ld, "hero-dinner",
+                             og=og_card("/gallery/", "hero-dinner", "Photos from the river", "boats, buffet & shows", "Mandovi River · Panjim · Goa", "Guests dining on a Goa dinner cruise deck at night"))
 
 JETTIES = [("Panjim Jetty (near Captain of Ports)", "Dinner cruises", "Panjim waterfront, near the Captain of Ports, Panaji, Goa", "8:00 – 9:00 PM departures", "Captain of Ports Jetty Panaji Goa")]
 
@@ -609,7 +626,8 @@ def contact_page():
           faq_ld(FAQ_CONTACT), crumbs_ld(("Contact", "/contact/"))]
     return "/contact/", page("/contact/", f"Contact & Book – {BRAND} | WhatsApp 24×7",
                              f"Book or ask anything on WhatsApp or call {PHONE1}, any time of day. Directions to the Panjim boarding jetty, plus group and party bookings.",
-                             body, ld, "hero-luxury")
+                             body, ld, "hero-luxury",
+                             og=og_card("/contact/", "hero-luxury", "Book your cruise", "on WhatsApp, 24×7", f"Call {PHONE1} · Panjim jetty", "Luxury dinner cruise boat on the Mandovi River, Goa"))
 
 def notfound():
     body = f'''<section class="nf"><div class="wrap">
